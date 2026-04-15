@@ -1,0 +1,42 @@
+### Todo API examples (JetBrains HTTP Client)
+@baseUrl = http://localhost:8080
+@todoId = 1
+
+### 1) List todos
+GET {{baseUrl}}/todos
+Accept: application/json
+
+### 2) Create todo (capture id to global var)
+POST {{baseUrl}}/todos
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Buy milk",
+  "done": false
+}
+
+> {%
+  const json = response.body;
+  if (json && json.data && json.data.id) {
+    client.global.set("todoId", json.data.id);
+  }
+%}
+
+### 3) Get todo by id (uses captured todoId)
+GET {{baseUrl}}/todos/{{todoId}}
+Accept: application/json
+
+### 4) Update todo by id
+PUT {{baseUrl}}/todos/{{todoId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Buy milk and bread",
+  "done": true
+}
+
+### 5) Delete todo by id
+DELETE {{baseUrl}}/todos/7
+Accept: application/json
